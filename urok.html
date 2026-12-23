@@ -40,7 +40,7 @@ body{background:var(--bs);min-height:100vh;display:flex;flex-direction:column}ma
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .tw{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}.tw>div{border-radius:22px;padding:22px}.tw ul{margin:10px 0 0;padding-left:20px}
 .pl{display:grid;gap:10px;margin-top:18px}.pl div{display:grid;grid-template-columns:96px 1fr;gap:16px;background:#fff;border-radius:18px;padding:15px 20px;align-items:center}.pl b{font:900 32px/1 H;color:var(--r)}
-table{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden;margin-top:16px}td,th{padding:9px 14px;text-align:left;border-bottom:2px solid var(--bs)}th{background:var(--r);color:#fff}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden;margin-top:16px}td b{font-size:19px}.so{font-size:15px;line-height:1.45;color:var(--gr)}@media(max-width:600px){td,th{padding:8px 7px!important;font-size:13.5px;overflow-wrap:anywhere}td:first-child,th:first-child{display:none}.so{font-size:12.5px}}td,th{vertical-align:top;padding:9px 14px;text-align:left;border-bottom:2px solid var(--bs)}th{background:var(--r);color:#fff}
 .ed{display:grid;grid-template-columns:40px 1fr 2.4fr 1fr;gap:8px;margin-top:8px;align-items:center}.ed b{font:900 25px H;color:var(--r);text-align:center}
 @media(max-width:860px){.gd{grid-template-columns:minmax(0,1fr)}.md{grid-template-columns:1fr 1fr}.st{grid-template-columns:minmax(0,1fr)}#deco{display:none}.an button{padding:12px 14px}.tw{grid-template-columns:1fr}.pn{padding:20px}.ed{grid-template-columns:34px 1fr 1fr;background:#fff;border-radius:14px;padding:10px}.ed .qq{grid-column:2/-1;grid-row:2}}
 </style>
@@ -73,7 +73,7 @@ table{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;ove
 <div class="row"><button id="l1">Ссылка: вариант 1</button><button id="l2">Ссылка: вариант 2</button></div>
 <p style="margin-top:18px">Эту страницу ученику не показывайте, ниже ответы. Результаты сохраняются только в браузере ученика, поэтому попросите его нажать «Скопировать результат» и прислать вам.</p>
 <p id="fl" hidden style="margin-top:14px;background:var(--yl);border-radius:14px;padding:12px 16px">Сейчас страница открыта как файл с компьютера. Ссылки заработают у учеников, когда файл лежит на сайте.</p></div></div>
-<h2 style="margin-top:44px">Ответы</h2><table id="anst"></table>
+<h2 style="margin-top:44px">Ответы и решения</h2><p style="margin-top:8px">Ученик их не видит. После ответа у него появляется только «Верно» или предложение попробовать ещё раз.</p><table id="anst"></table>
 <h2 style="margin-top:44px">Свои задания</h2><p style="margin-top:8px;max-width:720px">Впишите от 3 до 12 заданий и скопируйте ссылку. Задания хранятся в самой ссылке, регистрация не нужна. Ответ — число или одно слово.</p>
 <label style="max-width:520px;margin-top:16px">Название урока<input id="et" maxlength="60" placeholder="Разбираем ёлку"></label><div id="eds" style="margin-top:14px"></div>
 <div class="row"><button id="mk">Скопировать ссылку на свой урок</button><button class="o" id="fill">Взять за основу вариант 1</button></div><p id="em" role="status" style="margin-top:12px;font-weight:700"></p>
@@ -132,23 +132,23 @@ function move(i){const g=$('tree').querySelector(`[data-i="${i}"]`),[x,y]=slot(i
 const nx=()=>T.findIndex((_,i)=>!(S[i]&&S[i].d));
 function open(i,scroll){cur=i;for(const g of $('tree').querySelectorAll('.toy'))g.classList.toggle('cur',+g.dataset.i===i);panel();if(scroll&&innerWidth<861)$('panel').scrollIntoView({block:'start'})}
 function panel(){const P=$('panel');if(cur<0){P.innerHTML=`<h2>${esc(title)}</h2><p style="margin-top:12px;font-size:19px">Нажми на любую игрушку. Порядок выбираешь сам.</p>`;return}
-const t=T[cur],s=S[cur]||{n:0};P.innerHTML=`<h2>${t.t}</h2><div class="q">${t.q}</div>${t.f||''}`+(s.d?`<div class="msg" style="background:var(--bs)"><b>Ответ: ${t.a.replace('-','−')}</b>${t.s?'<br>'+t.s:''}</div><div class="row"><button id="n">${nx()<0?'К итогам':'Дальше'}</button></div>`
-:`<form class="an" id="f"><input id="a" autocomplete="off" aria-label="Ответ" placeholder="Ответ"><button>Проверить</button></form><div id="mm" role="status"></div><div class="row">${t.h?'<button class="o" id="h">Подсказка</button>':''}<button class="o" id="sv">Показать решение</button></div>`);
-if(s.d){$('n').onclick=()=>{const k=nx();k<0?fin():open(k,1)};return}
+const t=T[cur],s=S[cur]||{n:0};P.innerHTML=`<h2>${t.t}</h2><div class="q">${t.q}</div>${t.f||''}`+(s.d?`<div class="msg" style="background:var(--${s.k?'yl':'bs'})">${s.k?'<b>Разберём вместе</b><br>Задание попадёт в список «Повторить».':`Твой ответ: <b>${t.a.replace('-','−')}</b>`}</div><div class="row"><button id="n">${nx()<0?'К итогам':'Дальше'}</button>${s.k?'<button class="o" id="re">Попробовать ещё раз</button>':''}</div>`
+:`<form class="an" id="f"><input id="a" autocomplete="off" aria-label="Ответ" placeholder="Ответ"><button>Проверить</button></form><div id="mm" role="status"></div><div class="row">${t.h?'<button class="o" id="h">Подсказка</button>':''}<button class="o" id="sv">Пока не знаю</button></div>`);
+if(s.d){if($('re'))$('re').onclick=()=>{S[cur]={n:1};save();draw();panel()};$('n').onclick=()=>{const k=nx();k<0?fin():open(k,1)};return}
 const box=(x,c)=>$('mm').innerHTML=`<div class="msg" style="background:${c}">${x}</div>`,nm=x=>x.trim().toLowerCase().replace(/ё/g,'е').replace(/[−–—]/g,'-').replace(/\./g,',').replace(/[\s°₽]/g,'').replace(/^\+/,'');
 $('f').onsubmit=e=>{e.preventDefault();const v=$('a').value;if(!v.trim())return;if(nm(v)===nm(t.a)){s.d=1;s.c=(s.n||0)===0&&!s.h?1:0;S[cur]=s;save();panel();const q=document.createElement('p');q.style='font:900 30px/1 H;color:#2F7448;margin-top:14px;text-transform:uppercase';q.textContent='Верно, игрушка в коробке';$('panel').querySelector('.msg').before(q);move(cur)}else{s.n=(s.n||0)+1;S[cur]=s;save();box(s.n>1&&t.h?'Пока неверно. Подсказка: '+t.h:'Пока неверно. Проверь вычисления и попробуй ещё раз.','var(--yl)');$('a').select()}};
 if($('h'))$('h').onclick=()=>{s.h=1;S[cur]=s;save();box(t.h,'var(--cr)')};
-$('sv').onclick=()=>{s.d=1;s.c=0;S[cur]=s;save();panel();move(cur)};if(innerWidth>860)$('a').focus()}
+$('sv').onclick=()=>{s.d=1;s.c=0;s.k=1;S[cur]=s;save();panel();move(cur)};if(innerWidth>860)$('a').focus()}
 const pick=e=>{const g=e.target.closest('.toy');if(g)open(+g.dataset.i,1)};$('tree').onclick=pick;$('tree').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}};
 const strip=x=>x.replace(/<[^>]*>/g,'');
 function fin(){const a=T.filter((_,i)=>S[i].c),b=T.filter((_,i)=>!S[i].c),li=(l,z)=>l.length?l.map(x=>`<li>${x.t}</li>`).join(''):`<li>${z}</li>`;$('ok').innerHTML=li(a,'Пока пусто, всё впереди');$('rp').innerHTML=li(b,'Ничего, всё решено с первого раза');$('sum').textContent=`с первого раза и без подсказок: ${a.length} из ${T.length}`;show('end')}
 $('cp').onclick=e=>copy(`${title}\nС первого раза и без подсказок: ${T.filter((_,i)=>S[i].c).length} из ${T.length}\nПовторить: ${T.filter((_,i)=>!S[i].c).map(x=>new DOMParser().parseFromString(x.t,'text/html').body.textContent).join(', ')||'ничего'}`+(mood<0?'':`\nНастроение в начале урока: ${MO[mood][0].toLowerCase()}`),e.target);
 $('again').onclick=()=>{S={};cur=-1;save();deco();show('start')};$('back').onclick=()=>{show('game');draw();open(0)};
 $('go').onclick=()=>{show('game');draw();nx()<0?fin():(cur=-1,panel())};
-const setV=k=>{vv=k;T=V[k];key='elka'+(k+1);load();$('var').textContent='Вариант '+(k+1)+'. Сменить'};$('var').onclick=()=>{setV(1-vv);deco()};
+const setV=k=>{vv=k;T=V[k];key='elkaB'+(k+1);load();$('var').textContent='Вариант '+(k+1)+'. Сменить'};$('var').onclick=()=>{setV(1-vv);deco()};
 // страница репетитора
 const base=()=>location.href.split('#')[0];$('l1').onclick=e=>copy(base()+'#1',e.target);$('l2').onclick=e=>copy(base()+'#2',e.target);
-$('anst').innerHTML='<tr><th></th><th>Тема</th><th>Вариант 1</th><th>Вариант 2</th></tr>'+V[0].map((t,i)=>`<tr><td>${i+1}</td><td>${t.t}</td><td><b>${t.a}</b></td><td><b>${V[1][i].a.replace('-','−')}</b></td></tr>`).join('');
+$('anst').innerHTML='<tr><th></th><th>Тема</th><th>Вариант 1</th><th>Вариант 2</th></tr>'+V[0].map((t,i)=>`<tr><td>${i+1}</td><td>${t.t}</td><td><b>${t.a}</b><div class="so">${t.s}</div></td><td><b>${V[1][i].a.replace('-','−')}</b><div class="so">${V[1][i].s}</div></td></tr>`).join('');
 $('eds').innerHTML=[...Array(12)].map((_,i)=>`<div class="ed"><b>${i+1}</b><input id="t${i}" aria-label="Тема ${i+1}" placeholder="Тема" maxlength="50"><input class="qq" id="q${i}" aria-label="Задание ${i+1}" placeholder="Текст задания" maxlength="400"><input id="a${i}" aria-label="Ответ ${i+1}" placeholder="Ответ" maxlength="30"></div>`).join('');
 $('fill').onclick=()=>V[0].forEach((t,i)=>{if(t.f||/class="(m|fr)/.test(t.q))return;$('t'+i).value=t.t;$('q'+i).value=strip(t.q);$('a'+i).value=t.a;$('em').textContent='Подставлены задания без формул и чертежей. Пустые строки заполните своими или оставьте.'});
 const b64=u=>{let s='';for(const c of u)s+=String.fromCharCode(c);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},un=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
