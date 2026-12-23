@@ -51,7 +51,7 @@ fieldset{border:0;margin:0 0 18px;padding:20px 22px;border-radius:22px;backgroun
 <fieldset><legend>Чем помочь дома</legend><label>Одна просьба к родителям<textarea id="help"></textarea></label><div class="ch" data-t="help"></div></fieldset>
 <button type="button" class="o" id="clr">Очистить всё</button></form>
 <div class="side"><div class="row"><button id="cp">Скопировать сообщение</button><button class="o" id="pr">Сохранить в PDF</button><button class="o" id="ex">Показать пример</button></div>
-<div id="sheet"></div><h2 class="no" style="margin:30px 0 12px;font-size:36px">Сообщение в мессенджер</h2><div id="msg"></div></div></div></main><footer><div class="w">Автор: Карташева Влада, репетитор по математике<br>Канал для коллег: <a href="https://t.me/matan_repet_oge_shop">@matan_repet_oge_shop</a></div></footer>
+<div id="sheet"></div><h2 class="no" style="margin:30px 0 12px;font-size:36px">Сообщение в мессенджер</h2><div id="msg"></div></div></div></main><footer><div class="w">Автор: Карташева Влада, репетитор по математике<br>Материалы для коллег: <a href="https://vk.com/matan.repet">ВКонтакте</a> и <a href="https://t.me/matan_repet_oge_shop">Telegram</a></div></footer>
 <script>
 {
 async function copy(t,btn){let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}const o=btn.dataset.o||(btn.dataset.o=btn.textContent);btn.textContent=ok?'Скопировано':'Выделите текст и скопируйте';setTimeout(()=>btn.textContent=o,1800)}
