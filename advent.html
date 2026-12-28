@@ -50,7 +50,7 @@ footer{background:#8A1114}
 async function copy(t,btn){let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}const o=btn.dataset.o||(btn.dataset.o=btn.textContent);btn.textContent=ok?'Скопировано':'Выделите текст и скопируйте';setTimeout(()=>btn.textContent=o,1800)}
 
 // Сюда вставить ссылку на видео между кавычками
-const VIDEO='';
+const VIDEO='https://rutube.ru/video/b864db4c6ebb46d9934813f6888a53ac/';
 const VK='https://vk.me/matan.repet';
 // До какого момента принимаются ответы на золотой билет
 const DEADLINE=+new Date('2027-01-01T22:00+03:00');
