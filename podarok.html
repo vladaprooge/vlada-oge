@@ -52,7 +52,7 @@ footer{background:#8A1114}
 {
 async function copy(t,btn){let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}const o=btn.dataset.o||(btn.dataset.o=btn.textContent);btn.textContent=ok?'Скопировано':'Выделите текст и скопируйте';setTimeout(()=>btn.textContent=o,1800)}
 
-const START=+new Date('2026-12-31T10:00+03:00'),DEADLINE=+new Date('2027-01-01T22:00+03:00');
+const START=+new Date('2026-12-30T10:00+03:00'),DEADLINE=+new Date('2027-01-01T22:00+03:00');
 const $=i=>document.getElementById(i),ALL=location.hash==='#proverka',KEY=ALL?'podarok-test':'podarok2027';
 let off=0;const now=()=>Date.now()+off;
 async function sync(){try{const t=Date.now(),r=await fetch(location.pathname+'?t='+t,{method:'HEAD',cache:'no-store'}),h=r.headers.get('date');if(h)off=+new Date(h)+(+(r.headers.get('age')||0))*1000-(t+Date.now())/2}catch(e){}}
@@ -76,7 +76,7 @@ let cur=0;$('gs').onclick=e=>{const b=e.target.closest('.gf');if(!b)return;cur=+
 $('no').onclick=()=>$('dl').close();$('yes').onclick=()=>{$('dl').close();if(S.g===undefined){S.g=cur;save()}view()};
 const msg=()=>{$('ms').textContent=`Собери 2027! Мой ответ: ${S.n}. Мой подарок: ${G[S.g][0]}`+(S.g===4?`, № ${$('nn').value}`:'')};
 $('nn').onchange=()=>{S.k=$('nn').value;save();msg()};$('cp').onclick=e=>copy($('ms').textContent,e.target);$('rs').onclick=()=>{S={};save();view()};
-function view(){if(!ALL&&now()<START){$('it').textContent='Эта дверь откроется 31 декабря в 10:00 по Москве. А пока решай задачи в календаре и сохраняй ответы: без них сюда не войти.';show('info');return}
+function view(){if(!ALL&&now()<START){$('it').textContent='Эта дверь откроется 30 декабря в 10:00 по Москве. А пока решай задачи в календаре и сохраняй ответы: без них сюда не войти.';show('info');return}
 if(S.n!==undefined&&S.g!==undefined){$('dt').textContent=G[S.g][0];$('af').textContent=G[S.g][4];$('nl').hidden=S.g!==4;if(S.k)$('nn').value=S.k;$('rs').hidden=!ALL;msg();show('done');return}
 if(!ALL&&now()>DEADLINE){$('it').textContent='Подарки можно было выбрать до 1 января, 22:00. Остальные ячейки календаря открыты, забирай план, трекер и геометрию.';show('info');return}
 show(S.n===undefined?'gate':'gifts')}
